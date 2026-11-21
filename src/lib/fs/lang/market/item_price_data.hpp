@@ -158,7 +158,7 @@ struct item_price_data
 
 	// Class == "Map Fragments"
 	std::vector<elementary_item> fragments;
-	std::vector<elementary_item> scarabs;
+	std::vector<elementary_item> threads;
 	std::vector<elementary_item> allflame_embers;
 
 	// Class == "Misc Map Items"

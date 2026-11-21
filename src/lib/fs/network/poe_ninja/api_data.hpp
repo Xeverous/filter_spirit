@@ -59,7 +59,7 @@ inline constexpr const char file_stem_blight_ravaged_map[] = "BlightRavagedMap";
 inline constexpr const char file_stem_unique_map[] = "UniqueMap";
 inline constexpr const char file_stem_delirium_orb[] = "DeliriumOrb";
 inline constexpr const char file_stem_invitation[] = "Invitation";
-inline constexpr const char file_stem_scarab[] = "Scarab";
+inline constexpr const char file_stem_thread[] = "Thread";
 inline constexpr const char file_stem_uncursion_temple[] = "IncursionTemple";
 
 // crafting
@@ -122,7 +122,7 @@ struct api_item_price_data
 	json_file<file_stem_unique_map> unique_map;
 	json_file<file_stem_delirium_orb, true> delirium_orb;
 	json_file<file_stem_invitation> invitation;
-	json_file<file_stem_scarab, true> scarab;
+	json_file<file_stem_thread, true> thread;
 
 	// crafting
 	json_file<file_stem_base_type> base_type;

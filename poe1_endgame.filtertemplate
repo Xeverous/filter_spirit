@@ -75,10 +75,10 @@ $color_currency_high       = $color_red
 $color_currency_mid        = 249 150  25
 $color_currency_low        = 213 159   0
 $color_currency_very_low   = 190 178 135
-$color_scarab_high         = 244 244   0
-$color_scarab_mid          = 182 182   0
-$color_scarab_low          = 127 127   0
-$color_scarab_very_low     = $color_scarab_low
+$color_thread_high         = 244 244   0
+$color_thread_mid          = 182 182   0
+$color_thread_low          = 127 127   0
+$color_thread_very_low     = $color_thread_low
 $color_blight              = 255 127   0
 $color_tattoo              = 142  71   0
 $color_map_purple          = $color_purple
@@ -114,11 +114,11 @@ $font_currency_high      = $font_high
 $font_currency_mid       = $font_high
 $font_currency_low       = $font_mid
 $font_currency_very_low  = $font_mid
-$font_scarab_high        = $font_currency_high
-$font_scarab_mid         = $font_currency_mid
-$font_scarab_low         = $font_currency_low
-$font_scarab_very_low    = $font_currency_very_low
-$font_scarab_unknown     = $font_mid
+$font_thread_high        = $font_currency_high
+$font_thread_mid         = $font_currency_mid
+$font_thread_low         = $font_currency_low
+$font_thread_very_low    = $font_currency_very_low
+$font_thread_unknown     = $font_mid
 $font_essence_t7_t6      = $font_high
 $font_essence_special    = $font_high
 $font_essence_other      = $font_currency_mid
@@ -218,11 +218,11 @@ $alert_harbinger_scroll    = $alert_currency_high
 $alert_essence_t7_t6       = $alert_common
 $alert_essence_special     = $alert_uncommon
 $alert_essence_other       = $alert_frequent
-$alert_scarab_high         = $alert_high
-$alert_scarab_mid          = $alert_mid
-$alert_scarab_low          = $alert_low
-$alert_scarab_very_low     = $alert_frequent
-$alert_scarab_unknown      = $alert_check_required
+$alert_thread_high         = $alert_high
+$alert_thread_mid          = $alert_mid
+$alert_thread_low          = $alert_low
+$alert_thread_very_low     = $alert_frequent
+$alert_thread_unknown      = $alert_check_required
 $alert_unique_piece        = $alert_very_specific
 $alert_unique_6_link       = $alert_extraordinary
 $alert_unique_high         = $alert_uncommon
@@ -318,7 +318,7 @@ $beam_corpse          = Grey
 $beam_influence       = Pink
 $beam_dominance       = Pink
 $beam_ultimatum       = Orange
-$beam_scarab          = Green
+$beam_thread          = Green
 $beam_harvest         = Blue
 
 $icon_quest_item      = 0 Green Pentagon
@@ -347,9 +347,9 @@ $icon_map_enchanted   = 0 Cyan Cross
 $icon_influence_high  = 0 Pink Cross
 $icon_influence_mid   = 2 Pink Cross
 $icon_dominance_high  = $icon_influence_high
-$icon_scarab_high     = 0 White Kite
-$icon_scarab_mid      = 1 White Kite
-$icon_scarab_low      = 2 White Kite
+$icon_thread_high     = 0 White Kite
+$icon_thread_mid      = 1 White Kite
+$icon_thread_low      = 2 White Kite
 $icon_gem_awakened    = 0 Green Diamond
 $icon_gem_alternate   = 0 Green Diamond
 $icon_gem_exceptional = 0 Green Diamond
@@ -555,12 +555,12 @@ $show_gems_non_0_quality = True
 $show_gems_drop_only = True
 $show_gems_other = False
 
-$cfg_scarabs_high_min_value = 25
-$cfg_scarabs_mid_min_value = 5
-$cfg_scarabs_low_min_value = 0.25
-$show_scarabs_mid = True
-$show_scarabs_low = True
-$show_scarabs_very_low = True
+$cfg_threads_high_min_value = 25
+$cfg_threads_mid_min_value = 5
+$cfg_threads_low_min_value = 0.25
+$show_threads_mid = True
+$show_threads_low = True
+$show_threads_very_low = True
 
 # special maps (blighted, influenced, guardian, enchanted, etc) are always shown
 $show_maps_red = True
@@ -1667,55 +1667,54 @@ Class == "Atlas Upgrade Items" "Captured Soul"
 
 Class == "Map Fragments"
 {
-	# scarabs by default get border color 200 200 200
-	# we override it in all tiers to prevent mismatched colors
-	Autogen "scarabs"
+	# override default colors in all tiers to prevent mismatched colors
+	Autogen "threads"
 	{
-		Price >= $cfg_scarabs_high_min_value
+		Price >= $cfg_threads_high_min_value
 		{
 			SetTextColor $color_black
-			SetBorderColor $color_scarab_high
-			SetBackgroundColor $color_scarab_high
-			SetFontSize $font_scarab_high
-			SetAlertSound $alert_scarab_high
-			PlayEffect $beam_scarab
-			MinimapIcon $icon_scarab_high
+			SetBorderColor $color_thread_high
+			SetBackgroundColor $color_thread_high
+			SetFontSize $font_thread_high
+			SetAlertSound $alert_thread_high
+			PlayEffect $beam_thread
+			MinimapIcon $icon_thread_high
 			Show
 		}
 
-		Price < $cfg_scarabs_high_min_value
-		Price >= $cfg_scarabs_mid_min_value
+		Price < $cfg_threads_high_min_value
+		Price >= $cfg_threads_mid_min_value
 		{
 			SetTextColor $color_black
-			SetBorderColor $color_scarab_mid
-			SetBackgroundColor $color_scarab_mid
-			SetFontSize $font_scarab_mid
-			SetAlertSound $alert_scarab_mid
-			PlayEffect $beam_scarab
-			MinimapIcon $icon_scarab_mid
-			ShowHide $show_scarabs_mid
+			SetBorderColor $color_thread_mid
+			SetBackgroundColor $color_thread_mid
+			SetFontSize $font_thread_mid
+			SetAlertSound $alert_thread_mid
+			PlayEffect $beam_thread
+			MinimapIcon $icon_thread_mid
+			ShowHide $show_threads_mid
 		}
 
-		Price < $cfg_scarabs_mid_min_value
-		Price >= $cfg_scarabs_low_min_value
+		Price < $cfg_threads_mid_min_value
+		Price >= $cfg_threads_low_min_value
 		{
 			SetTextColor $color_black
-			SetBorderColor $color_scarab_low
-			SetBackgroundColor $color_scarab_low
-			SetFontSize $font_scarab_low
-			SetAlertSound $alert_scarab_low
-			MinimapIcon $icon_scarab_low
-			ShowHide $show_scarabs_low
+			SetBorderColor $color_thread_low
+			SetBackgroundColor $color_thread_low
+			SetFontSize $font_thread_low
+			SetAlertSound $alert_thread_low
+			MinimapIcon $icon_thread_low
+			ShowHide $show_threads_low
 		}
 
-		Price < $cfg_scarabs_low_min_value
+		Price < $cfg_threads_low_min_value
 		{
-			SetTextColor $color_scarab_very_low
-			SetBorderColor $color_scarab_very_low
+			SetTextColor $color_thread_very_low
+			SetBorderColor $color_thread_very_low
 			SetBackgroundColor $color_black
-			SetFontSize $font_scarab_very_low
-			SetAlertSound $alert_scarab_very_low
-			ShowHide $show_scarabs_very_low
+			SetFontSize $font_thread_very_low
+			SetAlertSound $alert_thread_very_low
+			ShowHide $show_threads_very_low
 		}
 	}
 
@@ -1723,12 +1722,12 @@ Class == "Map Fragments"
 	BaseType "Thread"
 	{
 		SetTextColor $color_black
-		SetBorderColor $color_scarab_mid
-		SetBackgroundColor $color_scarab_mid
-		SetFontSize $font_scarab_mid
-		SetAlertSound $alert_scarab_mid
-		PlayEffect $beam_scarab
-		MinimapIcon $icon_scarab_mid
+		SetBorderColor $color_thread_mid
+		SetBackgroundColor $color_thread_mid
+		SetFontSize $font_thread_mid
+		SetAlertSound $alert_thread_mid
+		PlayEffect $beam_thread
+		MinimapIcon $icon_thread_mid
 		Show
 	}
 
@@ -1737,9 +1736,9 @@ Class == "Map Fragments"
 	{
 		SetTextColor $color_black
 		SetBorderColor $color_red
-		SetBackgroundColor $color_scarab_mid
-		SetFontSize $font_scarab_unknown
-		SetAlertSound $alert_scarab_unknown
+		SetBackgroundColor $color_thread_mid
+		SetFontSize $font_thread_unknown
+		SetAlertSound $alert_thread_unknown
 		Show
 	}
 

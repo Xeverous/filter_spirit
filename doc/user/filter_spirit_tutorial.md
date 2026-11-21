@@ -758,7 +758,7 @@ Available queries:
 - `essences`
 - `fossils`
 - `resonators`
-- `scarabs`
+- `threads`
 - `incubators`
 - `oils`
 - `vials`
@@ -799,7 +799,7 @@ Some autogenerations place additional requirements:
 
 Some implementation notes:
 
-- `scarabs` also report bestiary lures (both have class `"Map Fragments"`)
+- lures are non-functional legacy items but are classified as `"Map Fragments"`
 - **Unique items are currently not supported**. Planned for reimplementation on a more robust algorithm, taking into consideration all aspects (base, sockets, ilvl, whether all uniques on specific base are cheap etc.).
 
 Examples:

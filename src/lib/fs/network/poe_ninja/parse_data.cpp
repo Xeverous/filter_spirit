@@ -620,7 +620,7 @@ lang::market::poe1::item_price_data parse_item_price_data(const api_item_price_d
 	result.divination_cards = parse_exchange_items(jsons.divination_card, result.rates, logger);
 
 	result.fragments        = parse_exchange_items(jsons.fragment,       result.rates, logger);
-	result.scarabs          = parse_exchange_items(jsons.scarab,         result.rates, logger);
+	result.threads          = parse_exchange_items(jsons.thread,         result.rates, logger);
 	result.allflame_embers  = parse_exchange_items(jsons.allflame_ember, result.rates, logger);
 
 	result.invitations      = parse_stash_items(jsons.invitation, result.rates, logger);

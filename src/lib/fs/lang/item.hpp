@@ -49,7 +49,8 @@ namespace item_class_names {
 	constexpr auto leaguestones               = "Leaguestones";
 	constexpr auto misc_map_items             = "Misc Map Items";
 	constexpr auto map_fragments              = "Map Fragments";
-	constexpr auto scarabs                    = map_fragments;
+	constexpr auto scarabs                    = map_fragments; // removed in 3.30
+	constexpr auto threads                    = map_fragments; // new in 3.30, replaces scarabs
 	constexpr auto atlas_region_upgrade_item  = "Atlas Region Upgrade Item";
 	constexpr auto watchstones                = atlas_region_upgrade_item;
 	constexpr auto heist_trinkets             = "Trinkets";

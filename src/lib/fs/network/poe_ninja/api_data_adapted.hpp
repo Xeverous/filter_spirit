@@ -37,7 +37,7 @@ BOOST_FUSION_ADAPT_STRUCT(
 	unique_map,
 	delirium_orb,
 	invitation,
-	scarab,
+	thread,
 	// crafting
 	base_type,
 	fossil,

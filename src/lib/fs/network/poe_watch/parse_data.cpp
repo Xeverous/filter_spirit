@@ -94,7 +94,7 @@ namespace categories // avoids name conflicts with types in lang namespace
 
 	struct jewel {};
 
-	BETTER_ENUM(map_type, int, map, fragment, unique, scarab, watchstone, unknown = -1)
+	BETTER_ENUM(map_type, int, map, fragment, unique, thread, watchstone, unknown = -1)
 	struct map
 	{
 		map_type type;
@@ -714,8 +714,8 @@ parse_item_price_data(
 		else if (std::holds_alternative<categories::map>(itm.category)) {
 			const auto& map = std::get<categories::map>(itm.category);
 
-			if (map.type == +categories::map_type::scarab)
-				result.scarabs.push_back(elementary_item{price_data, std::move(itm.name)});
+			if (map.type == +categories::map_type::thread)
+				result.threads.push_back(elementary_item{price_data, std::move(itm.name)});
 
 			// We do not care about other map items.
 			// We do actually want to make use of Watchstone price data but
