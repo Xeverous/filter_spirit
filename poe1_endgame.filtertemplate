@@ -30,6 +30,7 @@ $color_rare_chance         = 255 255 153 # ilvl 59-
 $color_rare_chaos          = $color_rare # ilvl 60-74
 $color_rare_regal          = 255 173   0 # ilvl 75+
 $color_unique              = 175  96  37
+$color_unique_light        = 175  96  28
 $color_chromatic_small     = 175 255 200
 $color_chromatic_big       = 128 128 192
 $color_high_quality        =   0 255 255
@@ -1547,8 +1548,9 @@ Rarity <= Rare
 # and 3.19 Ultimatum Aspect
 Class == "Pieces"
 {
-	SetTextColor $color_unique
+	SetTextColor $color_black
 	SetBorderColor $color_unique
+	SetBackgroundColor $color_unique_light
 	SetFontSize $font_max
 	SetAlertSound $alert_unique_piece
 	Show
@@ -1557,8 +1559,9 @@ Class == "Pieces"
 # 3.29 Enshrouded unique items
 Class == "Enshrouded Items"
 {
-	SetTextColor $color_unique
+	SetTextColor $color_black
 	SetBorderColor $color_unique
+	SetBackgroundColor $color_unique_light
 	SetFontSize $font_unique
 	SetBorderColor $color_breach
 	SetAlertSound $alert_unique_unknown
@@ -1570,6 +1573,30 @@ Rarity Unique
 	SetTextColor $color_unique
 	SetBorderColor $color_unique
 	SetFontSize $font_unique
+
+	# bases with always good stuff
+	BaseType == "Timeless Jewel" "Prismatic Jewel" "Assembled Eye Jewel" "Ghastly Eye Jewel" "Large Cluster Jewel" "Ring"
+	{
+		SetBackgroundColor $color_white
+		SetFontSize $font_max
+		PlayEffect $beam_unique
+		SetAlertSound $alert_unique_high
+		MinimapIcon $icon_unique_high
+		Show
+	}
+
+	# bases with good stuff
+	BaseType == "Hypnotic Eye Jewel" "Medium Cluster Jewel" "Murderous Eye Jewel" "Searching Eye Jewel" "Small Cluster Jewel" "Heavy Belt" "Leather Belt" "Viridian Jewel" "Crimson Jewel" "Cobalt Jewel"
+	{
+		SetTextColor $color_black
+		SetBorderColor $color_black
+		SetBackgroundColor $color_unique_light
+		SetFontSize $font_max
+		PlayEffect $beam_unique Temp
+		SetAlertSound $alert_unique_mid
+		MinimapIcon $icon_unique_mid
+		Show
+	}
 
 	Foulborn True
 	{
@@ -1597,17 +1624,6 @@ Rarity Unique
 		SetAlertSound $alert_unique_6_link
 		PlayEffect $beam_6_link
 		MinimapIcon $icon_6_link
-		Show
-	}
-
-	# Kalandra's Touch (always valuable)
-	BaseType == "Ring"
-	{
-		SetBackgroundColor $color_white
-		SetFontSize $font_max
-		SetAlertSound $alert_unique_high
-		PlayEffect $beam_unique
-		MinimapIcon $icon_unique_high
 		Show
 	}
 
