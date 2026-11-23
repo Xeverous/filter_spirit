@@ -37,7 +37,8 @@ namespace item_class_names {
 	constexpr auto tattoos                    = currency_stackable;
 	constexpr auto resonators                 = "Delve Stackable Socketable Currency";
 	constexpr auto divination_card            = "Divination Card";
-	constexpr auto incubator                  = "Incubator"; // TODO why not plural?
+	constexpr auto incubator                  = "Incubator"; // legacy since 3.29
+	constexpr auto corpses                    = "Corpses";
 	constexpr auto gems_active                = "Skill Gems";
 	constexpr auto gems_support               = "Support Gems";
 	constexpr auto quest_items                = "Quest Items";

@@ -19,7 +19,7 @@ BOOST_FUSION_ADAPT_STRUCT(
 	divination_card,
 	artifact,
 	oil,
-	incubator,
+	corpse,
 	// equipment & gems
 	unique_weapon,
 	unique_armour,

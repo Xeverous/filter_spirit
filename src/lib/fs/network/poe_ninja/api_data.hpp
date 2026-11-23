@@ -38,7 +38,7 @@ inline constexpr const char file_stem_omen[] = "Omen";
 inline constexpr const char file_stem_divination_card[] = "DivinationCard";
 inline constexpr const char file_stem_artifact[] = "Artifact";
 inline constexpr const char file_stem_oil[] = "Oil";
-inline constexpr const char file_stem_incubator[] = "Incubator";
+inline constexpr const char file_stem_corpse[] = "Corpse";
 
 // equipment & gems
 inline constexpr const char file_stem_unique_weapon[] = "UniqueWeapon";
@@ -102,7 +102,7 @@ struct api_item_price_data
 	json_file<file_stem_divination_card, true> divination_card;
 	json_file<file_stem_artifact, true> artifact;
 	json_file<file_stem_oil, true> oil;
-	json_file<file_stem_incubator> incubator;
+	json_file<file_stem_corpse> corpse;
 
 	// equipment & gems
 	json_file<file_stem_unique_weapon> unique_weapon;

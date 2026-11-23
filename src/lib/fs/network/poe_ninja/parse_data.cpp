@@ -625,7 +625,7 @@ lang::market::poe1::item_price_data parse_item_price_data(const api_item_price_d
 
 	result.invitations      = parse_stash_items(jsons.invitation, result.rates, logger);
 
-	result.incubators       = parse_stash_items(jsons.incubator,  result.rates, logger);
+	result.corpses          = parse_stash_items(jsons.corpse, result.rates, logger);
 
 	result.gems = parse_gems(jsons.skill_gem.file_content, result.rates, logger);
 

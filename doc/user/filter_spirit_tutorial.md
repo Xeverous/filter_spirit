@@ -759,7 +759,7 @@ Available queries:
 - `fossils`
 - `resonators`
 - `threads`
-- `incubators`
+- `corpses`
 - `oils`
 - `vials`
 - `gems`

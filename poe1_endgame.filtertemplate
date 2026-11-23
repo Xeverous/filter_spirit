@@ -54,7 +54,8 @@ $color_labyrinth           =   0 150   0
 $color_incursion           = $color_labyrinth
 $color_ultimatum           = 165  72   0
 $color_harvest             =   0 252 186
-$color_corpse              =  53  83 120
+$color_corpse_light        =  53  83 120
+$color_corpse_dark         =  18  29  42
 $color_quest               =  74 230  58
 $color_card                = 100 210 255
 $color_gem                 =  27 162 155
@@ -554,6 +555,11 @@ $show_gems_very_low = True
 $show_gems_non_0_quality = True
 $show_gems_drop_only = True
 $show_gems_other = False
+
+$cfg_corpses_high_min_value = 100
+$cfg_corpses_mid_min_value = 10
+$show_corpses_mid = True
+$show_corpses_low = True
 
 $cfg_threads_high_min_value = 25
 $cfg_threads_mid_min_value = 5
@@ -1249,16 +1255,53 @@ Class == "Gold"
 	ShowHide $show_gold_low
 }
 
-Class == "Corpses" "Viscera"
+# Corpses (Ritual) and 3.30 Viscera items
 {
+	# always-sound is fine: corpses rarely drop (only from specific bosses)
+	# same for Viscera (some fated bosses only)
+	# most of the time corpses will be in Ritual rewards so only Show/Hide matters
+	# the coloring below is for mid-tier
 	SetTextColor $color_white
-	SetBorderColor $color_corpse
-	SetBackgroundColor $color_corpse
+	SetBorderColor $color_corpse_light
+	SetBackgroundColor $color_corpse_light
 	SetFontSize $font_corpse
-	SetAlertSound $alert_corpse
-	PlayEffect $beam_corpse
-	MinimapIcon $icon_corpse
-	Show
+
+	Autogen "corpses"
+	{
+		Price >= $cfg_corpses_high_min_value
+		{
+			SetTextColor $color_corpse_light
+			SetBorderColor $color_corpse_light
+			SetBackgroundColor $color_white
+			PlayEffect $beam_corpse
+			SetAlertSound $alert_high
+			MinimapIcon $icon_corpse
+			Show
+		}
+
+		Price < $cfg_corpses_high_min_value
+		Price >= $cfg_corpses_mid_min_value
+		{
+			SetAlertSound $alert_corpse
+			ShowHide $show_corpses_mid
+		}
+
+		Price < $cfg_corpses_mid_min_value
+		{
+			SetFontSize $font_low
+			SetTextColor $color_white
+			SetBorderColor $color_corpse_dark
+			SetBackgroundColor $color_corpse_dark
+			ShowHide $show_corpses_low
+		}
+	}
+
+	# unknown Corpses and 3.30 Viscera
+	Class == "Corpses" "Viscera"
+	{
+		SetAlertSound $alert_corpse
+		Show
+	}
 }
 
 Class == "Delve Stackable Socketable Currency"

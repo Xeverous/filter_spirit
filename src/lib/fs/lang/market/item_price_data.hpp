@@ -164,8 +164,8 @@ struct item_price_data
 	// Class == "Misc Map Items"
 	std::vector<elementary_item> invitations;
 
-	// Class == "Incubator"
-	std::vector<elementary_item> incubators;
+	// Class == "Corpses"
+	std::vector<elementary_item> corpses;
 
 	// Class == "Skill Gems" "Support Gems"
 	std::vector<gem> gems;

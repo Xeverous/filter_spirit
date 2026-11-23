@@ -689,9 +689,6 @@ parse_item_price_data(
 			else if (curr.type == +categories::currency_type::resonator) {
 				result.resonators.push_back(elementary_item{price_data, std::move(itm.name)});
 			}
-			else if (curr.type == +categories::currency_type::incubator) {
-				result.incubators.push_back(elementary_item{price_data, std::move(itm.name)});
-			}
 			else if (curr.type == +categories::currency_type::oil) {
 				result.oils.push_back(elementary_item{price_data, std::move(itm.name)});
 			}

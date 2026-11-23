@@ -247,7 +247,7 @@ log::message_stream& operator<<(log::message_stream& stream, const item_price_da
 		"\tFragments       : " << ipd.fragments.size() << "\n"
 		"\tThreads         : " << ipd.threads.size() << "\n"
 		"\tInvitations     : " << ipd.invitations.size() << "\n"
-		"\tIncubators      : " << ipd.incubators.size() << "\n"
+		"\tCorpses         : " << ipd.corpses.size() << "\n"
 		"\tGems            : " << ipd.gems.size() << "\n"
 		"\tBases           : " << ipd.bases.size() << "\n"
 		"\tUnique equipment (unambiguous): " << ipd.unique_eq.unambiguous.size() << "\n"

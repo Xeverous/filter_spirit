@@ -488,8 +488,8 @@ poe1_make_autogen_func(
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::threads, &ipd::threads, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::tattoos:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::tattoos, &ipd::tattoos, lang::loot::poe1::known_items, diagnostics);
-		case cat_t::incubators:
-			return make_autogen_simple(st, conditions, autogen_origin, cn::incubator, &ipd::incubators, diagnostics);
+		case cat_t::corpses:
+			return make_autogen_simple(st, conditions, autogen_origin, cn::corpses, &ipd::corpses, diagnostics);
 		case cat_t::cards:
 			return make_autogen_simple(st, conditions, autogen_origin, cn::divination_card, &ipd::divination_cards, diagnostics);
 		case cat_t::gems:
