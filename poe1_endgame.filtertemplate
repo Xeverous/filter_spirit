@@ -2559,7 +2559,6 @@ Rarity <= Rare
 		SetTextColor $color_black
 		SetBackgroundColor $color_atlas
 		ShowDiscard $show_gear_memory_strands
-		Show
 	}
 
 	# influenced bases with unknown value
