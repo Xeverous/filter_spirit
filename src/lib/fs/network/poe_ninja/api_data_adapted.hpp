@@ -17,6 +17,7 @@ BOOST_FUSION_ADAPT_STRUCT(
 	allflame_ember,
 	tattoo,
 	omen,
+	enshrouding_crystal,
 	divination_card,
 	artifact,
 	oil,

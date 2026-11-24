@@ -158,6 +158,7 @@ struct item_price_data
 	std::vector<elementary_item> tattoos;       // 3.22
 	std::vector<elementary_item> omens;         // 3.22
 	std::vector<elementary_item> runegrafts;    // 3.26
+	std::vector<elementary_item> enshrouding_crystals; // 3.29
 
 	// Class == "Wombgifts"
 	std::vector<wombgift> wombgifts; // 3.27

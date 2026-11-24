@@ -36,6 +36,7 @@ inline constexpr const char file_stem_runegraft[] = "Runegraft";
 inline constexpr const char file_stem_allflame_ember[] = "AllflameEmber";
 inline constexpr const char file_stem_tattoo[] = "Tattoo";
 inline constexpr const char file_stem_omen[] = "Omen";
+inline constexpr const char file_stem_enshrouding_crystal[] = "EnshroudingCrystal";
 inline constexpr const char file_stem_divination_card[] = "DivinationCard";
 inline constexpr const char file_stem_artifact[] = "Artifact";
 inline constexpr const char file_stem_oil[] = "Oil";
@@ -101,6 +102,7 @@ struct api_item_price_data
 	json_file<file_stem_allflame_ember, true> allflame_ember;
 	json_file<file_stem_tattoo, true> tattoo;
 	json_file<file_stem_omen, true> omen;
+	json_file<file_stem_enshrouding_crystal, true> enshrouding_crystal;
 	json_file<file_stem_divination_card, true> divination_card;
 	json_file<file_stem_artifact, true> artifact;
 	json_file<file_stem_oil, true> oil;

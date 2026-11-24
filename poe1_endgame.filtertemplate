@@ -794,6 +794,35 @@ Class == "Stackable Currency"
 		}
 	}
 
+	Autogen "enshrouding_crystals"
+	{
+		Price >= 50
+		{
+			Expand $actions_currency_high
+			Show
+		}
+
+		Price < 50
+		Price >= 1
+		{
+			Expand $actions_currency_mid
+			Show
+		}
+
+		Price < 1
+		Price >= 0.2
+		{
+			Expand $actions_currency_low
+			ShowHide $show_currency_low
+		}
+
+		Price < 0.2
+		{
+			Expand $actions_currency_very_low
+			ShowHide $show_currency_very_low
+		}
+	}
+
 	BaseType == "Divine Orb" "Mirror of Kalandra" "Eternal Orb" "Albino Rhoa Feather" "Mirror Shard" "Crusader's Exalted Orb" "Redeemer's Exalted Orb" "Hunter's Exalted Orb" "Warlord's Exalted Orb" "Shaper's Exalted Orb" "Elder's Exalted Orb" "Awakener's Orb" "Prime Regrading Lens" "Secondary Regrading Lens" "Tempering Orb" "Tailoring Orb" "Tainted Divine Teardrop" "Exceptional Eldritch Ember" "Exceptional Eldritch Ichor" "Orb of Conflict" "Orb of Dominance" "Fracturing Orb" "Fracturing Shard" "Hinekora's Lock" "Veiled Exalted Orb" "Orb of Remembrance" "Orb of Unravelling" "Orb of Intention"
 	{
 		Expand $actions_currency_high
@@ -839,7 +868,14 @@ Class == "Stackable Currency"
 		Show
 	}
 
-	# 3.29
+	# 3.30 (only non-legacy Ducat)
+	BaseType == "Merrick's Ducat"
+	{
+		Expand $actions_currency_high
+		Show
+	}
+
+	# 3.29 (all but 1 Ducat are legacy since 3.30)
 	BaseType == "Scrying Orb" "Karui Enshrouding Crystal" "Imperial Enshrouding Crystal" "Vaal Enshrouding Crystal" "Templar Enshrouding Crystal" "Maraketh Enshrouding Crystal" "Afarud Enshrouding Crystal" "Dead Man's Sulphur" "Message in a Bottle" "Merrick's Ducat" "Cyaxan's Ducat" "The Changeling's Ducat" "The Genteel's Ducat" "Kishara's Ducat" "Telesia's Ducat" "Rotmother's Ducat" "Brinehook's Ducat" "Katakohi's Ducat" "Tzamoto's Ducat"
 	{
 		Expand $actions_currency_mid

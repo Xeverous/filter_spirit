@@ -629,6 +629,7 @@ lang::market::poe1::item_price_data parse_item_price_data(const api_item_price_d
 	result.tattoos          = parse_exchange_items(jsons.tattoo,       result.rates, logger);
 	result.omens            = parse_exchange_items(jsons.omen,         result.rates, logger);
 	result.runegrafts       = parse_exchange_items(jsons.runegraft,    result.rates, logger);
+	result.enshrouding_crystals = parse_exchange_items(jsons.enshrouding_crystal, result.rates, logger);
 
 	result.resonators       = parse_exchange_items(jsons.resonator,    result.rates, logger);
 

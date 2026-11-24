@@ -762,6 +762,7 @@ Available queries:
 - `corpses`
 - `oils`
 - `wombgifts`
+- `enshrouding_crystals`
 - `gems`
 - `bases`
 - `uniques_eq_unambiguous`
