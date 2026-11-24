@@ -568,9 +568,11 @@ poe1_make_autogen_func(
 		case cat_t::fragments:
 			return make_autogen_simple(st, conditions, autogen_origin, cn::map_fragments, &ipd::fragments, diagnostics);
 		case cat_t::resonators:
-			return make_autogen_simple(st, conditions, autogen_origin, cn::resonators, &ipd::resonators, diagnostics);
+			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::resonators, &ipd::resonators, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::threads:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::threads, &ipd::threads, lang::loot::poe1::known_items, diagnostics);
+		case cat_t::omens: // PoE 1 omens don't stack
+			return make_autogen_simple(st, conditions, autogen_origin, cn::omens, &ipd::omens, diagnostics);
 		case cat_t::tattoos:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::tattoos, &ipd::tattoos, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::corpses:

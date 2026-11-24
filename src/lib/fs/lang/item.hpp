@@ -37,6 +37,7 @@ namespace item_class_names {
 	constexpr auto stacked_deck               = currency_stackable;
 	constexpr auto tattoos                    = currency_stackable;
 	constexpr auto enshrouding_crystal        = currency_stackable;
+	constexpr auto omens                      = currency_stackable;
 	constexpr auto wombgifts                  = "Wombgifts";
 	constexpr auto resonators                 = "Delve Stackable Socketable Currency";
 	constexpr auto divination_card            = "Divination Card";

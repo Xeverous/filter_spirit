@@ -375,6 +375,7 @@ BETTER_ENUM(autogen_category, int,
 	corpses,
 	oils,
 	wombgifts,
+	omens,
 	tattoos,
 	enshrouding_crystals,
 

@@ -764,6 +764,7 @@ Available queries:
 - `wombgifts`
 - `enshrouding_crystals`
 - `allflame_embers`
+- `omens`
 - `gems`
 - `bases`
 - `uniques_eq_unambiguous`
