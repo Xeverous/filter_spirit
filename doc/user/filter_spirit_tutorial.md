@@ -760,6 +760,7 @@ Available queries:
 - `resonators`
 - `threads`
 - `corpses`
+- `artifacts`
 - `oils`
 - `wombgifts`
 - `enshrouding_crystals`

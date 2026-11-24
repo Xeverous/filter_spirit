@@ -794,6 +794,35 @@ Class == "Stackable Currency"
 		}
 	}
 
+	Autogen "artifacts"
+	{
+		Price >= 50
+		{
+			Expand $actions_currency_high
+			Show
+		}
+
+		Price < 50
+		Price >= 1
+		{
+			Expand $actions_currency_mid
+			Show
+		}
+
+		Price < 1
+		Price >= 0.2
+		{
+			Expand $actions_currency_low
+			ShowHide $show_currency_low
+		}
+
+		Price < 0.2
+		{
+			Expand $actions_currency_very_low
+			ShowHide $show_currency_very_low
+		}
+	}
+
 	Autogen "allflame_embers"
 	{
 		Price >= 50
@@ -927,14 +956,15 @@ Class == "Stackable Currency"
 	}
 
 	# 3.30 (only non-legacy Ducat)
-	BaseType == "Merrick's Ducat"
+	# 3.29 Scrying Orb (assume user runs desired map which means high value)
+	BaseType == "Merrick's Ducat" "Scrying Orb"
 	{
 		Expand $actions_currency_high
 		Show
 	}
 
 	# 3.29 (all but 1 Ducat are legacy since 3.30)
-	BaseType == "Scrying Orb" "Karui Enshrouding Crystal" "Imperial Enshrouding Crystal" "Vaal Enshrouding Crystal" "Templar Enshrouding Crystal" "Maraketh Enshrouding Crystal" "Afarud Enshrouding Crystal" "Dead Man's Sulphur" "Message in a Bottle" "Merrick's Ducat" "Cyaxan's Ducat" "The Changeling's Ducat" "The Genteel's Ducat" "Kishara's Ducat" "Telesia's Ducat" "Rotmother's Ducat" "Brinehook's Ducat" "Katakohi's Ducat" "Tzamoto's Ducat"
+	BaseType == "Karui Enshrouding Crystal" "Imperial Enshrouding Crystal" "Vaal Enshrouding Crystal" "Templar Enshrouding Crystal" "Maraketh Enshrouding Crystal" "Afarud Enshrouding Crystal" "Dead Man's Sulphur" "Message in a Bottle" "Merrick's Ducat" "Cyaxan's Ducat" "The Changeling's Ducat" "The Genteel's Ducat" "Kishara's Ducat" "Telesia's Ducat" "Rotmother's Ducat" "Brinehook's Ducat" "Katakohi's Ducat" "Tzamoto's Ducat"
 	{
 		Expand $actions_currency_mid
 		Show

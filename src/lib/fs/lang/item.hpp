@@ -27,6 +27,7 @@ namespace item_class_names {
 	constexpr auto remnant_of_corruption      = currency_stackable;
 	constexpr auto essences                   = currency_stackable;
 	constexpr auto fossils                    = currency_stackable;
+	constexpr auto artifacts                  = currency_stackable;
 	constexpr auto oils                       = currency_stackable;
 	constexpr auto catalysts                  = currency_stackable;
 	constexpr auto blessings                  = currency_stackable;

@@ -563,6 +563,8 @@ poe1_make_autogen_func(
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::essences, &ipd::essences, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::fossils:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::fossils, &ipd::fossils, lang::loot::poe1::known_items, diagnostics);
+		case cat_t::artifacts:
+			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::artifacts, &ipd::artifacts, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::oils:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::oils, &ipd::oils, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::fragments:
