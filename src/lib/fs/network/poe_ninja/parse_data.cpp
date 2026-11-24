@@ -518,6 +518,21 @@ parse_stash_items(const json_file<FileStem>& json, lang::market::currency_exchan
 	return parse_stash_items(json.file_content, FileStem, rates, logger);
 }
 
+[[nodiscard]] std::vector<lang::market::poe1::wombgift>
+parse_wombgifts(std::string_view json_str, lang::market::currency_exchange_rates rates, log::logger& logger)
+{
+	std::vector<lang::market::poe1::wombgift> result;
+
+	for_each_item_in_json(json_str, file_stem_wombgift, logger, [&](const nlohmann::json& item) {
+		result.emplace_back(
+			get_stash_item_data(item, rates),
+			item.at("levelRequired").get<int>()
+		);
+	});
+
+	return result;
+}
+
 [[nodiscard]] std::vector<lang::market::poe1::gem>
 parse_gems(std::string_view json_str, lang::market::currency_exchange_rates rates, log::logger& logger)
 {
@@ -623,6 +638,8 @@ lang::market::poe1::item_price_data parse_item_price_data(const api_item_price_d
 	result.threads          = parse_exchange_items(jsons.thread,         result.rates, logger);
 	result.allflame_embers  = parse_exchange_items(jsons.allflame_ember, result.rates, logger);
 
+	result.wombgifts        = parse_wombgifts(jsons.wombgift.file_content, result.rates, logger);
+
 	result.invitations      = parse_stash_items(jsons.invitation, result.rates, logger);
 
 	result.corpses          = parse_stash_items(jsons.corpse, result.rates, logger);
@@ -644,6 +661,7 @@ lang::market::poe1::item_price_data parse_item_price_data(const api_item_price_d
 	move_item("Valdo's Puzzle Box",               result.fragments, result.currency);
 	move_item("Crescent Splinter",                result.fragments, result.currency);
 	move_item("Simulacrum Splinter",              result.fragments, result.currency);
+	move_item("Ritual Splinter",                  result.fragments, result.currency);
 	move_item("Splinter of Xoph",                 result.fragments, result.currency);
 	move_item("Splinter of Tul",                  result.fragments, result.currency);
 	move_item("Splinter of Esh",                  result.fragments, result.currency);

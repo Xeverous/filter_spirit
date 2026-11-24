@@ -373,7 +373,7 @@ BETTER_ENUM(autogen_category, int,
 	threads,
 	corpses,
 	oils,
-	vials,
+	wombgifts,
 	tattoos,
 
 	gems

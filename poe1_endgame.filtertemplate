@@ -46,7 +46,8 @@ $color_veiled_item         = 215 174 134
 $color_perandus            = 255 192 128
 $color_gold                = $color_perandus
 $color_idol                = $color_gold
-$color_breach              = 255  51 204
+$color_breach_light        = 255  51 204
+$color_breach_dark         = 145   0 108
 $color_legion              = 200 133  44
 $color_delirium            = 192 192 192
 $color_essence             =   0 128 192
@@ -315,6 +316,7 @@ $beam_unique          = Brown
 $beam_6_link          = Red
 $beam_map             = Grey
 $beam_base_defence    = Grey
+$beam_breach          = Pink
 $beam_corpse          = Grey
 $beam_influence       = Pink
 $beam_dominance       = Pink
@@ -365,6 +367,7 @@ $icon_6_link          = 0 Red Hexagon
 $icon_base_defence    = 0 Grey Square
 $icon_ultimatum       = 0 Red Square
 $icon_logbook         = 0 Cyan Square
+$icon_breach          = 0 Pink Circle
 $icon_chart           = 0 Green Square
 $icon_corpse          = 0 Grey UpsideDownHouse
 $icon_sanctum_research= 0 Brown Square
@@ -541,10 +544,6 @@ $show_tattoos_mid = True
 $show_tattoos_low = True
 $show_tattoos_very_low = True
 
-$cfg_vials_high_min_value = 100
-$cfg_vials_mid_min_value = 10
-$cfg_vials_low_min_value = 1
-
 # alternate quality gems and awakened gems with unknown value are always shown
 $cfg_gems_high_min_value = 100
 $cfg_gems_mid_min_value = 10
@@ -555,6 +554,11 @@ $show_gems_very_low = True
 $show_gems_non_0_quality = True
 $show_gems_drop_only = True
 $show_gems_other = False
+
+$cfg_wombgifts_high_min_value = 100
+$cfg_wombgifts_mid_min_value = 10
+$show_wombgifts_mid = True
+$show_wombgifts_low = True
 
 $cfg_corpses_high_min_value = 100
 $cfg_corpses_mid_min_value = 10
@@ -940,37 +944,7 @@ Class == "Stackable Currency"
 		Show
 	}
 
-	# always show vials because they are pretty rare drop, from specific boss in specific place
-	Autogen "vials"
-	{
-		Price >= $cfg_vials_high_min_value
-		{
-			Expand $actions_currency_high
-			Show
-		}
-
-		Price < $cfg_vials_high_min_value
-		Price >= $cfg_vials_mid_min_value
-		{
-			Expand $actions_currency_mid
-			Show
-		}
-
-		Price < $cfg_vials_mid_min_value
-		Price > $cfg_vials_low_min_value
-		{
-			Expand $actions_currency_low
-			Show
-		}
-
-		Price <= $cfg_vials_low_min_value
-		{
-			Expand $actions_currency_very_low
-			Show
-		}
-	}
-
-	# vials with unknown value
+	# Vials (legacy items since 3.30)
 	BaseType "Vial of"
 	{
 		Expand $actions_currency_mid
@@ -1014,8 +988,8 @@ Class == "Stackable Currency"
 
 	BaseType == "Splinter of Xoph" "Splinter of Tul" "Splinter of Esh" "Splinter of Uul-Netol" "Timeless Eternal Empire Splinter" "Timeless Vaal Splinter" "Timeless Karui Splinter"
 	{
-		SetTextColor $color_breach
-		SetBorderColor $color_breach
+		SetTextColor $color_breach_light
+		SetBorderColor $color_breach_light
 		SetFontSize $font_currency_mid
 		SetAlertSound $alert_splinter
 		ShowHide $show_low_splinters
@@ -1023,8 +997,8 @@ Class == "Stackable Currency"
 
 	BaseType "Splinter"
 	{
-		SetTextColor $color_breach
-		SetBorderColor $color_breach
+		SetTextColor $color_breach_light
+		SetBorderColor $color_breach_light
 		SetFontSize $font_currency_high
 		SetAlertSound $alert_splinter
 		Show
@@ -1032,8 +1006,8 @@ Class == "Stackable Currency"
 
 	BaseType "Blessing"
 	{
-		SetTextColor $color_breach
-		SetBorderColor $color_breach
+		SetTextColor $color_breach_light
+		SetBorderColor $color_breach_light
 		SetBackgroundColor $color_white
 		SetFontSize $font_currency_high
 		SetAlertSound $alert_blessing
@@ -1607,7 +1581,7 @@ Class == "Enshrouded Items"
 	SetBorderColor $color_unique
 	SetBackgroundColor $color_unique_light
 	SetFontSize $font_unique
-	SetBorderColor $color_breach
+	SetBorderColor $color_breach_light
 	SetAlertSound $alert_unique_unknown
 	Show
 }
@@ -1644,7 +1618,7 @@ Rarity Unique
 
 	Foulborn True
 	{
-		SetBorderColor $color_breach
+		SetBorderColor $color_breach_light
 		SetAlertSound $alert_unique_unknown
 		Show
 	}
@@ -1959,8 +1933,8 @@ Class == "Map Fragments"
 
 Class == "Breachstone"
 {
-	SetTextColor $color_breach
-	SetBorderColor $color_breach
+	SetTextColor $color_breach_light
+	SetBorderColor $color_breach_light
 	SetBackgroundColor $color_white
 	SetFontSize $font_breachstone
 	SetAlertSound $alert_breachstone
@@ -1970,8 +1944,44 @@ Class == "Breachstone"
 # 3.27 Genesis Tree resource - drop from Breach content
 Class == "Wombgifts"
 {
-	Expand $actions_currency_mid
-	SetBackgroundColor $color_breach
+	# mid-tier
+	SetTextColor $color_black
+	SetBorderColor $color_breach_light
+	SetBackgroundColor $color_breach_light
+	SetFontSize $font_mid
+
+	Autogen "wombgifts"
+	{
+		Price >= $cfg_wombgifts_high_min_value
+		{
+			SetTextColor $color_breach_light
+			SetBorderColor $color_breach_light
+			SetBackgroundColor $color_white
+			SetFontSize $font_high
+			PlayEffect $beam_breach
+			SetAlertSound $alert_high
+			MinimapIcon $icon_breach
+			Show
+		}
+
+		Price < $cfg_wombgifts_high_min_value
+		Price >= $cfg_wombgifts_mid_min_value
+		{
+			SetAlertSound $alert_mid
+			ShowHide $show_wombgifts_mid
+		}
+
+		Price < $cfg_wombgifts_mid_min_value
+		{
+			SetBorderColor $color_breach_dark
+			SetBackgroundColor $color_breach_dark
+			SetFontSize $font_low
+			ShowHide $show_wombgifts_low
+		}
+	}
+
+	# unknown value
+	SetAlertSound $alert_mid
 	Show
 }
 

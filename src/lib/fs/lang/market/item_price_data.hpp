@@ -85,6 +85,15 @@ struct elementary_item
 
 namespace poe1 {
 
+// Wombgifts are categorized in certain level ranges, here level is the minimum
+struct wombgift : elementary_item
+{
+	wombgift(elementary_item ei, int level)
+	: elementary_item(std::move(ei)), level(level) {}
+
+	int level;
+};
+
 struct gem : elementary_item
 {
 	gem(elementary_item ei, int level, int quality, bool is_corrupted)
@@ -149,6 +158,9 @@ struct item_price_data
 	std::vector<elementary_item> tattoos;       // 3.22
 	std::vector<elementary_item> omens;         // 3.22
 	std::vector<elementary_item> runegrafts;    // 3.26
+
+	// Class == "Wombgifts"
+	std::vector<wombgift> wombgifts; // 3.27
 
 	// Class == "Delve Stackable Socketable Currency"
 	std::vector<elementary_item> resonators;

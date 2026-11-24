@@ -31,10 +31,11 @@ namespace item_class_names {
 	constexpr auto catalysts                  = currency_stackable;
 	constexpr auto blessings                  = currency_stackable;
 	constexpr auto delirium_orbs              = currency_stackable;
-	constexpr auto vials                      = currency_stackable;
+	constexpr auto vials                      = currency_stackable; // legacy since 3.30
 	constexpr auto nets                       = currency_stackable;
 	constexpr auto stacked_deck               = currency_stackable;
 	constexpr auto tattoos                    = currency_stackable;
+	constexpr auto wombgifts                  = "Wombgifts";
 	constexpr auto resonators                 = "Delve Stackable Socketable Currency";
 	constexpr auto divination_card            = "Divination Card";
 	constexpr auto incubator                  = "Incubator"; // legacy since 3.29

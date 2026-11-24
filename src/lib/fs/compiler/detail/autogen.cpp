@@ -60,6 +60,16 @@ struct empty_matcher
 	}
 };
 
+struct poe1_wombgift_matcher
+{
+	int level;
+
+	bool operator()(const lang::market::poe1::wombgift& w) const
+	{
+		return w.level == level;
+	}
+};
+
 struct poe1_gem_matcher
 {
 	int level;
@@ -167,6 +177,26 @@ bool operator<(eligible_item lhs, eligible_item rhs)
 // ---- block generation functions ----
 
 template <typename MarketItemType>
+[[nodiscard]] std::vector<int> find_level_thresholds(
+	const std::vector<MarketItemType>& item_price_data_field)
+{
+	static_assert(std::is_base_of_v<lang::market::elementary_item, MarketItemType>);
+
+	std::vector<int> result;
+
+	const auto contains = [&result](int level) {
+		return std::find(result.begin(), result.end(), level) != result.end();
+	};
+
+	for (const auto& item : item_price_data_field) {
+		if (!contains(item.level))
+			result.push_back(item.level);
+	}
+
+	return result;
+}
+
+template <typename MarketItemType>
 void generate_blocks_simple(
 	const lang::block_generation_info& block_info,
 	const std::vector<MarketItemType>& item_price_data_field,
@@ -263,6 +293,48 @@ void generate_blocks_stackable_item(
 		// iterating through eligible_items should never produce blocks with empty BaseType
 		FS_ASSERT(block.conditions.is_valid());
 		consumer.push(std::move(block));
+	}
+}
+
+void poe1_generate_blocks_wombgifts(
+	const lang::block_generation_info& block_info,
+	const lang::market::poe1::item_price_data& item_price_data,
+	lang::generated_blocks_consumer consumer)
+{
+	// first find all level thresholds
+	std::vector<int> level_thresholds = find_level_thresholds(item_price_data.wombgifts);
+	// sort all levels from high to low for efficient comparison (needs only 1 bound)
+	std::sort(level_thresholds.begin(), level_thresholds.end(), std::greater{});
+
+	for (auto level : level_thresholds) {
+		lang::item_filter_block block(block_info.visibility);
+		block.actions = block_info.actions;
+		block.continuation = block_info.continuation;
+
+		block.conditions.conditions.push_back(lang::make_class_condition(
+			lang::equality_comparison_type::exact_match,
+			lang::condition_values_container<lang::string>{
+				lang::string{lang::item_class_names::wombgifts, block_info.autogen_origin},
+			},
+			block_info.autogen_origin));
+		block.conditions.conditions.push_back(lang::make_base_type_condition(
+			lang::equality_comparison_type::exact_match,
+			get_matching_items(
+				item_price_data.wombgifts,
+				poe1_wombgift_matcher{level},
+				block_info.price_range,
+				block_info.autogen_origin
+			),
+			block_info.autogen_origin));
+		block.conditions.conditions.push_back(lang::make_item_level_range_bound_condition(
+			// 1st true: inclusive comparison (>= instead of >)
+			// 2nd true: lower-bound comparison (>= instead of <=)
+			lang::range_bound<lang::integer>{lang::integer{level, block_info.autogen_origin}, true},
+			true,
+			block_info.autogen_origin));
+
+		if (block.conditions.is_valid())
+			consumer.push(std::move(block));
 	}
 }
 
@@ -443,6 +515,19 @@ make_autogen_stackable_item(
 }
 
 [[nodiscard]] std::function<lang::poe1_blocks_generator_func_type> // empty on failure
+poe1_make_autogen_wombgift(
+	settings st,
+	const lang::official_conditions& conditions,
+	lang::position_tag autogen_origin,
+	diagnostics_store& diagnostics)
+{
+	if (!verify_autogen_conditions(st, conditions, class_condition_verifier{lang::item_class_names::wombgifts}, autogen_origin, diagnostics))
+		return {};
+
+	return poe1_generate_blocks_wombgifts;
+}
+
+[[nodiscard]] std::function<lang::poe1_blocks_generator_func_type> // empty on failure
 poe1_make_autogen_gem(
 	settings st,
 	const lang::official_conditions& conditions,
@@ -478,8 +563,6 @@ poe1_make_autogen_func(
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::fossils, &ipd::fossils, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::oils:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::oils, &ipd::oils, lang::loot::poe1::known_items, diagnostics);
-		case cat_t::vials:
-			return make_autogen_simple(st, conditions, autogen_origin, cn::vials, &ipd::vials, diagnostics);
 		case cat_t::fragments:
 			return make_autogen_simple(st, conditions, autogen_origin, cn::map_fragments, &ipd::fragments, diagnostics);
 		case cat_t::resonators:
@@ -492,6 +575,8 @@ poe1_make_autogen_func(
 			return make_autogen_simple(st, conditions, autogen_origin, cn::corpses, &ipd::corpses, diagnostics);
 		case cat_t::cards:
 			return make_autogen_simple(st, conditions, autogen_origin, cn::divination_card, &ipd::divination_cards, diagnostics);
+		case cat_t::wombgifts:
+			return poe1_make_autogen_wombgift(st, conditions, autogen_origin, diagnostics);
 		case cat_t::gems:
 			return poe1_make_autogen_gem(st, conditions, autogen_origin, diagnostics);
 

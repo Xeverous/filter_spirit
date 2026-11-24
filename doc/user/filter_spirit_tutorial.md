@@ -761,7 +761,7 @@ Available queries:
 - `threads`
 - `corpses`
 - `oils`
-- `vials`
+- `wombgifts`
 - `gems`
 - `bases`
 - `uniques_eq_unambiguous`

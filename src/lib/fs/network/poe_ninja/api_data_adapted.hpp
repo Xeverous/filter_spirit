@@ -12,6 +12,7 @@ BOOST_FUSION_ADAPT_STRUCT(
 	// general
 	currency,
 	fragment,
+	wombgift,
 	runegraft,
 	allflame_ember,
 	tattoo,

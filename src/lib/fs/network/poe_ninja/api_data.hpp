@@ -31,6 +31,7 @@ inline constexpr const char file_stem_unique_idol[] = "UniqueIdol";
 // general
 inline constexpr const char file_stem_currency[] = "Currency";
 inline constexpr const char file_stem_fragment[] = "Fragment";
+inline constexpr const char file_stem_wombgift[] = "Wombgift";
 inline constexpr const char file_stem_runegraft[] = "Runegraft";
 inline constexpr const char file_stem_allflame_ember[] = "AllflameEmber";
 inline constexpr const char file_stem_tattoo[] = "Tattoo";
@@ -95,6 +96,7 @@ struct api_item_price_data
 	// general
 	json_file<file_stem_currency, true> currency;
 	json_file<file_stem_fragment, true> fragment;
+	json_file<file_stem_wombgift> wombgift;
 	json_file<file_stem_runegraft, true> runegraft;
 	json_file<file_stem_allflame_ember, true> allflame_ember;
 	json_file<file_stem_tattoo, true> tattoo;
