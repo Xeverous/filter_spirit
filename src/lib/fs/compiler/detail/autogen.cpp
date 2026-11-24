@@ -557,6 +557,8 @@ poe1_make_autogen_func(
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::currency_stackable, &ipd::currency, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::delirium_orbs:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::delirium_orbs, &ipd::delirium_orbs, lang::loot::poe1::known_items, diagnostics);
+		case cat_t::allflame_embers:
+			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::allflame_embers, &ipd::allflame_embers, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::essences:
 			return make_autogen_stackable_item(st, conditions, autogen_origin, cn::essences, &ipd::essences, lang::loot::poe1::known_items, diagnostics);
 		case cat_t::fossils:

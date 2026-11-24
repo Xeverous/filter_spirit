@@ -158,6 +158,7 @@ struct item_price_data
 	std::vector<elementary_item> tattoos;       // 3.22
 	std::vector<elementary_item> omens;         // 3.22
 	std::vector<elementary_item> runegrafts;    // 3.26
+	std::vector<elementary_item> allflame_embers; // 3.26
 	std::vector<elementary_item> enshrouding_crystals; // 3.29
 
 	// Class == "Wombgifts"
@@ -172,7 +173,6 @@ struct item_price_data
 	// Class == "Map Fragments"
 	std::vector<elementary_item> fragments;
 	std::vector<elementary_item> threads;
-	std::vector<elementary_item> allflame_embers;
 
 	// Class == "Misc Map Items"
 	std::vector<elementary_item> invitations;

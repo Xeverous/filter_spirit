@@ -313,6 +313,10 @@ inline const std::initializer_list<known_item> currency_atlas = {
 	{"Exceptional Eldritch Ember",      known_item_properties(10, 81)},
 	{"Exceptional Eldritch Ichor",      known_item_properties(10, 81)},
 
+	// map crafting currencies
+	{"Originator's Exalted Orb",        known_item_properties(20, 78)},
+	{"Primordial Exalted Orb",          known_item_properties(20, 81)},
+
 	// drops from any Maven's Inviation (any Crucible)
 	{"Crescent Splinter",               known_item_properties(10, 83)},
 
@@ -329,6 +333,20 @@ inline const std::initializer_list<known_item> currency_atlas = {
 	{"Nameless Astrolabe",              known_item_properties(10,  1)},
 	{"Runic Astrolabe",                 known_item_properties(10,  1)},
 	{"Timeless Astrolabe",              known_item_properties(10,  1)},
+};
+
+inline const std::initializer_list<known_item> currency_allflame_embers = {
+	{"Allflame Ember of Flesh",         known_item_properties(20, 1)},
+	{"Allflame Ember of Resplendence",  known_item_properties(20, 1)},
+	{"Allflame Ember of the Cloister",  known_item_properties(20, 1)},
+	{"Allflame Ember of the Divine",    known_item_properties(20, 1)},
+	{"Allflame Ember of the Gilded",    known_item_properties(20, 1)},
+	{"Allflame Ember of the Multitude", known_item_properties(20, 1)},
+	{"Allflame Ember of the Wildwood",  known_item_properties(20, 1)},
+	{"Allflame Ember of Toads",         known_item_properties(20, 1)},
+	{"Allflame Ember of Kulemak",       known_item_properties(20, 1)},
+	{"Allflame Ember of Propagation",   known_item_properties(20, 1)},
+	{"Allflame Ember of the Ethereal",  known_item_properties(20, 1)},
 };
 
 inline const std::initializer_list<known_item> currency_legacy = {
@@ -492,7 +510,7 @@ inline const std::initializer_list<known_item> currency_breach_blessings = { // 
 	{"Flesh of Xesht",        known_item_properties(10, 1)},
 };
 
-inline const std::initializer_list<known_item> currency_incursion_vials = { // 3.3
+inline const std::initializer_list<known_item> currency_incursion_vials = { // 3.3 (legacy since 3.30)
 	{"Vial of Awakening",     known_item_properties(10, 50)},
 	{"Vial of Consequence",   known_item_properties(10, 50)},
 	{"Vial of Dominance",     known_item_properties(10, 50)},
@@ -502,6 +520,13 @@ inline const std::initializer_list<known_item> currency_incursion_vials = { // 3
 	{"Vial of Transcendence", known_item_properties(10, 50)},
 	{"Vial of Sacrifice",     known_item_properties(10, 68)},
 	{"Vial of the Ghost",     known_item_properties(10, 68)}
+};
+
+inline const std::initializer_list<known_item> currency_incursion_soul_cores = { // 3.30
+	{"Soul Core of Instability", known_item_properties(10, 68)},
+	{"Soul Core of Might",       known_item_properties(10, 68)},
+	{"Soul Core of Finesse",     known_item_properties(10, 68)},
+	{"Soul Core of Intellect",   known_item_properties(10, 68)},
 };
 
 inline const std::initializer_list<known_item> currency_delve_fossils = { // 3.4
@@ -747,9 +772,10 @@ inline const std::initializer_list<known_item> fragments_lures = { // 3.11 - 3.1
 };
 
 inline const known_item_collection group_currency = {{
-	std::make_pair(currency_basic .begin(), currency_basic .end()),
-	std::make_pair(currency_shards.begin(), currency_shards.end()),
-	std::make_pair(currency_atlas .begin(), currency_atlas .end()),
+	std::make_pair(currency_basic          .begin(), currency_basic          .end()),
+	std::make_pair(currency_shards         .begin(), currency_shards         .end()),
+	std::make_pair(currency_atlas          .begin(), currency_atlas          .end()),
+	std::make_pair(currency_allflame_embers.begin(), currency_allflame_embers.end()),
 }};
 
 // UNFINISHED:
@@ -766,11 +792,13 @@ inline const auto known_items = known_items_store::create(
 	currency_basic,
 	currency_shards,
 	currency_atlas,
+	currency_allflame_embers,
 	currency_legacy,
 	currency_essences,
 	currency_breach_splinters,
 	currency_breach_blessings,
 	currency_incursion_vials,
+	currency_incursion_soul_cores,
 	currency_delve_fossils,
 	currency_delve_resonators,
 	currency_delve_resonators_legacy,

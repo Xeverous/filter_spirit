@@ -365,6 +365,7 @@ namespace poe1 {
 BETTER_ENUM(autogen_category, int,
 	currency,
 	fragments,
+	allflame_embers,
 	delirium_orbs,
 	cards,
 	essences,

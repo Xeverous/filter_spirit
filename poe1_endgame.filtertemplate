@@ -794,6 +794,35 @@ Class == "Stackable Currency"
 		}
 	}
 
+	Autogen "allflame_embers"
+	{
+		Price >= 50
+		{
+			Expand $actions_currency_high
+			Show
+		}
+
+		Price < 50
+		Price >= 1
+		{
+			Expand $actions_currency_mid
+			Show
+		}
+
+		Price < 1
+		Price >= 0.2
+		{
+			Expand $actions_currency_low
+			ShowHide $show_currency_low
+		}
+
+		Price < 0.2
+		{
+			Expand $actions_currency_very_low
+			ShowHide $show_currency_very_low
+		}
+	}
+
 	Autogen "enshrouding_crystals"
 	{
 		Price >= 50

@@ -763,6 +763,7 @@ Available queries:
 - `oils`
 - `wombgifts`
 - `enshrouding_crystals`
+- `allflame_embers`
 - `gems`
 - `bases`
 - `uniques_eq_unambiguous`
