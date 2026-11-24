@@ -50,7 +50,8 @@ $color_breach_light        = 255  51 204
 $color_breach_dark         = 145   0 108
 $color_legion              = 200 133  44
 $color_delirium            = 192 192 192
-$color_essence             =   0 128 192
+$color_essence_light       =   0 128 192
+$color_essence_dark        =   0  74 110
 $color_labyrinth           =   0 150   0
 $color_incursion           = $color_labyrinth
 $color_ultimatum           = 165  72   0
@@ -121,7 +122,8 @@ $font_thread_mid         = $font_currency_mid
 $font_thread_low         = $font_currency_low
 $font_thread_very_low    = $font_currency_very_low
 $font_thread_unknown     = $font_mid
-$font_essence_t7_t6      = $font_high
+$font_essence_t7         = $font_high
+$font_essence_t6         = $font_high
 $font_essence_special    = $font_high
 $font_essence_other      = $font_currency_mid
 $font_card_high          = $font_high
@@ -217,7 +219,10 @@ $alert_gold                = $alert_frequent
 $alert_idol                = $alert_common
 $alert_blessing            = $alert_uncommon
 $alert_harbinger_scroll    = $alert_currency_high
-$alert_essence_t7_t6       = $alert_common
+$alert_essence_high        = $alert_high
+$alert_essence_mid         = $alert_mid
+$alert_essence_t7          = $alert_common
+$alert_essence_t6          = $alert_common
 $alert_essence_special     = $alert_uncommon
 $alert_essence_other       = $alert_frequent
 $alert_thread_high         = $alert_high
@@ -305,10 +310,12 @@ $alert_gear_mods_incursion = $alert_check_required
 $alert_gear_mods_bestiary  = $alert_check_required
 $alert_gear_mods_warband   = $alert_check_required
 
+# all colors: Red Green Blue White Brown Yellow Cyan Grey Orange Pink Purple
 $beam_currency        = Yellow
 $beam_reliquary       = White
 $beam_fishing_rod     = White
 $beam_card            = Blue
+$beam_essence         = Cyan
 $beam_blight          = Orange
 $beam_tattoo          = Brown
 $beam_gem             = Green
@@ -316,7 +323,7 @@ $beam_unique          = Brown
 $beam_6_link          = Red
 $beam_map             = Grey
 $beam_base_defence    = Grey
-$beam_breach          = Pink
+$beam_breach          = Purple
 $beam_corpse          = Grey
 $beam_influence       = Pink
 $beam_dominance       = Pink
@@ -324,6 +331,7 @@ $beam_ultimatum       = Orange
 $beam_thread          = Green
 $beam_harvest         = Blue
 
+# all shapes: Circle Diamond Hexagon Square Star Triangle Cross Moon Raindrop Kite Pentagon UpsideDownHouse
 $icon_quest_item      = 0 Green Pentagon
 $icon_fishing_rod     = 0 White Star
 $icon_currency_high   = 0 Yellow Star
@@ -334,6 +342,8 @@ $icon_gold_mid        = 2 Yellow Circle
 $icon_card_high       = 0 Blue Square
 $icon_card_mid        = 1 Blue Square
 $icon_card_low        = 2 Blue Square
+$icon_essence_high    = 0 Cyan Moon
+$icon_essence_mid     = 2 Cyan Moon
 $icon_oil_high        = 0 Orange Raindrop
 $icon_oil_mid         = 2 Orange Raindrop
 $icon_tattoo_high     = 0 Brown Triangle
@@ -367,7 +377,7 @@ $icon_6_link          = 0 Red Hexagon
 $icon_base_defence    = 0 Grey Square
 $icon_ultimatum       = 0 Red Square
 $icon_logbook         = 0 Cyan Square
-$icon_breach          = 0 Pink Circle
+$icon_breach          = 0 Purple Circle
 $icon_chart           = 0 Green Square
 $icon_corpse          = 0 Grey UpsideDownHouse
 $icon_sanctum_research= 0 Brown Square
@@ -526,9 +536,17 @@ $show_fossils_mid = True
 $show_fossils_low = True
 $show_fossils_very_low = True
 
-$show_essences_t7_t6 = True
+$cfg_essences_high_min_value = 30
+$cfg_essences_mid_min_value = 5
+$cfg_essences_low_min_value = 1
+# for autogeneration (first)
+$show_essences_mid = True
+$show_essences_low = True
+$show_essences_very_low = True
+# (after autogeneration)
+$show_essences_t7 = True
+$show_essences_t6 = True
 $show_essences_special = True
-$show_essences_other = True
 
 $cfg_oils_high_min_value = 50
 $cfg_oils_mid_min_value = 5
@@ -1168,28 +1186,94 @@ Class == "Stackable Currency"
 	}
 
 	{
-		SetTextColor $color_essence
-		SetBorderColor $color_essence
+		# mid-tier coloring
+		SetTextColor $color_white
+		SetBorderColor $color_essence_light
+		SetBackgroundColor $color_essence_light
+		SetFontSize $font_mid
 
-		BaseType "Deafening Essence of" "Shrieking Essence of"
+		Autogen "essences"
 		{
-			SetFontSize $font_essence_t7_t6
-			SetAlertSound $alert_essence_t7_t6
-			ShowHide $show_essences_t7_t6
+			Price >= $cfg_essences_high_min_value
+			{
+				# (high)
+				SetTextColor $color_essence_light
+				SetBorderColor $color_essence_light
+				SetBackgroundColor $color_white
+				SetFontSize $font_high
+				SetAlertSound $alert_essence_high
+				MinimapIcon $icon_essence_high
+				Show
+			}
+
+			Price < $cfg_essences_high_min_value
+			Price >= $cfg_essences_mid_min_value
+			{
+				# (mid)
+				SetAlertSound $alert_essence_mid
+				MinimapIcon $icon_essence_mid
+				ShowHide $show_essences_mid
+			}
+
+			Price < $cfg_essences_mid_min_value
+			Price > $cfg_essences_low_min_value
+			{
+				# (low)
+				SetTextColor $color_white
+				SetBorderColor $color_essence_dark
+				SetBackgroundColor $color_essence_dark
+				SetFontSize $font_low
+				ShowHide $show_essences_low
+			}
+
+			Price <= $cfg_essences_low_min_value
+			{
+				# (very low)
+				SetTextColor $color_essence_light
+				SetBorderColor $color_essence_light
+				SetBackgroundColor $color_black
+				SetFontSize $font_very_low
+				ShowHide $show_essences_very_low
+			}
 		}
 
+		# special Essences (they have no tiers) (high)
 		BaseType == "Essence of Hysteria" "Essence of Insanity" "Essence of Horror" "Essence of Delirium" "Essence of Desolation" "Essence of Trickery"
 		{
+			# (high)
+			SetTextColor $color_essence_light
+			SetBorderColor $color_essence_light
+			SetBackgroundColor $color_white
 			SetFontSize $font_essence_special
+			MinimapIcon $icon_essence_high
 			SetAlertSound $alert_essence_special
 			ShowHide $show_essences_special
 		}
 
+		BaseType "Deafening Essence of"
+		{
+			# (mid)
+			SetFontSize $font_essence_t7
+			SetAlertSound $alert_essence_t7
+			MinimapIcon $icon_essence_mid
+			ShowHide $show_essences_t7
+		}
+
+		BaseType "Shrieking Essence of"
+		{
+			# (mid)
+			SetFontSize $font_essence_t6
+			SetAlertSound $alert_essence_t6
+			MinimapIcon $icon_essence_mid
+			ShowHide $show_essences_t6
+		}
+
+		# unknown Essences
 		BaseType "Essence"
 		{
-			SetAlertSound $alert_essence_other
+			# (low)
 			SetFontSize $font_essence_other
-			ShowHide $show_essences_other
+			Show
 		}
 	}
 
