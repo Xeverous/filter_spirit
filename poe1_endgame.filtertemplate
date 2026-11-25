@@ -1829,6 +1829,26 @@ Rarity Unique
 	SetBorderColor $color_unique
 	SetFontSize $font_unique
 
+	Foulborn True
+	{
+		SetBorderColor $color_breach_light
+		SetAlertSound $alert_unique_unknown
+
+		# nearly all Foulborn jewels are expensive
+		BaseType "Jewel"
+		{
+			SetTextColor $color_black
+			SetBackgroundColor $color_unique_light
+			SetFontSize $font_max
+			PlayEffect $beam_unique
+			SetAlertSound $alert_unique_high
+			MinimapIcon $icon_unique_high
+			Show
+		}
+
+		Show
+	}
+
 	# bases with always good stuff
 	BaseType == "Timeless Jewel" "Prismatic Jewel" "Assembled Eye Jewel" "Ghastly Eye Jewel" "Large Cluster Jewel" "Ring"
 	{
@@ -1850,13 +1870,6 @@ Rarity Unique
 		PlayEffect $beam_unique Temp
 		SetAlertSound $alert_unique_mid
 		MinimapIcon $icon_unique_mid
-		Show
-	}
-
-	Foulborn True
-	{
-		SetBorderColor $color_breach_light
-		SetAlertSound $alert_unique_unknown
 		Show
 	}
 
