@@ -61,7 +61,7 @@ $color_corpse_dark         =  18  29  42
 $color_quest               =  74 230  58
 $color_card                = 100 210 255
 $color_gem                 =  27 162 155
-$color_corrupted           = 255 127 127
+$color_corrupted           = 255  96  96
 $color_scourged            = 210 112   0
 $color_sacrifice           =  87  43   0
 $color_mortal              =  60 150   0
@@ -1902,6 +1902,13 @@ Rarity Unique
 		ShowDiscard $show_gear_high_quality
 	}
 
+	# corrupted and double corrupted uniques
+	CorruptedMods >= 1
+	{
+		SetBorderColor $color_corrupted
+		Show
+	}
+
 	# (removed all autogeneration before a new one is implemented)
 
 	# note that APIs may not list all possible uniques
@@ -2706,6 +2713,20 @@ BaseType "Talisman"
 	SetTextColor $color_black
 	SetAlertSound $alert_talisman_other
 	ShowDiscard $show_talismans_other
+}
+
+# twice-annointed Amulets from Blight
+Rarity <= Rare
+Class == "Amulets"
+BaseType != "Talisman" # Since 3.29 Talismans have enchants instead of implicits
+AnyEnchantment True
+#HasEnchantment "Annoint" "Allocates" # doesn't work
+{
+	SetTextColor $color_blight
+	SetBorderColor $color_blight
+	SetBackgroundColor $color_allflame
+	SetFontSize $font_crafting
+	Show
 }
 
 # The block tree below is very sensitive to changes in order.
