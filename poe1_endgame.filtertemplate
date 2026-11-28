@@ -703,6 +703,7 @@ $cfg_show_magic_jewellery_unid_tier_min = 1
 $cfg_show_rare_jewellery_unid_tier_min = 1
 $cfg_show_magic_non_jewellery_unid_tier_min = 1
 $cfg_show_rare_non_jewellery_unid_tier_min = 1
+$cfg_show_rare_corruption_implicit = True
 # Show any equippable gear with specific links untill specified AreaLevel
 $cfg_gear_show_4_link_max_area_lvl = 67
 $cfg_gear_show_3_link_max_area_lvl = 30
@@ -2560,6 +2561,15 @@ Class == "Maps"
 	SetFontSize $font_map_white
 	SetAlertSound $alert_map_white
 	ShowHide $show_maps_white
+}
+
+# randomly corrupted rares - some may have good mods like +1 max charge
+Rarity Rare
+CorruptedMods >= 1
+{
+	SetBorderColor $color_corrupted
+	SetFontSize $font_mid
+	ShowDiscard $cfg_show_rare_corruption_implicit
 }
 
 Rarity <= Rare
