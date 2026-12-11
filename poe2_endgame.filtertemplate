@@ -1215,15 +1215,13 @@ Rarity <= Rare
 		ShowDiscard $cfg_show_gear_exceptional_quality
 	}
 
-	# later: also "Trap"
-
-	Class "Body Armour" "Two Hand" "Quarterstaff" "Staff" "Bow" "Crossbow" "Talisman"
+	Class "Body Armour" "Two Hand" "Quarterstaff" "Staff" "Bow" "Crossbow" "Talisman" "Trap"
 	Sockets > 2
 	{
 		ShowDiscard $cfg_show_gear_exceptional_sockets
 	}
 
-	Class != "Body Armour" "Two Hand" "Quarterstaff" "Staff" "Bow" "Crossbow" "Talisman"
+	Class != "Body Armour" "Two Hand" "Quarterstaff" "Staff" "Bow" "Crossbow" "Talisman" "Trap"
 	Sockets > 1
 	{
 		ShowDiscard $cfg_show_gear_exceptional_sockets
@@ -1349,7 +1347,7 @@ Class != "Rings" "Amulets" "Belts"
 # Hide remaining low-value gear
 # note: "Trap" and "Claw" are already accepted even though not in game
 Rarity <= Rare
-Class "Flask" "Body" "Helmet" "Boots" "Gloves" "Shields" "Buckler" "Quiver" "Axe" "Mace" "Sword" "Staff" "Dagger" "Flail" "Quarter" "Spear" "Bow" "Crossbow" "Wand" "Sceptre" "Ring" "Belt" "Amulet" "Jewels" "Focus" "Talisman" "Trap" "Claw"
+Class "Flask" "Body" "Helmet" "Boots" "Gloves" "Shields" "Buckler" "Quiver" "Axe" "Mace" "Sword" "Staff" "Dagger" "Flail" "Quarter" "Spear" "Bow" "Crossbow" "Wand" "Sceptre" "Ring" "Belt" "Amulet" "Jewels" "Focus" "Talisman" "Trap" "Claw" "Targe"
 {
 	Hide
 }
