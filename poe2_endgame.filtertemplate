@@ -596,6 +596,13 @@ Class == "Stackable Currency"
 		Show
 	}
 
+	# 1.0 all new currency
+	BaseType == "Crimson Iron" "Sanguine Iron" "Sovereign Iron" "Crimson Copper" "Scarlet Hide" "Incurable Hide" "Undying Hide" "Crimson Leather" "Vermilion Gold" "Auric Gold" "Eternal Gold" "Crimson Silver" "Raw Bloodstone" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira" "Mark of Silas"
+	{
+		Expand $actions_currency_mid
+		Show
+	}
+
 	SetTextColor $color_error
 	SetBorderColor $color_error
 	SetBackgroundColor $color_currency_mid
@@ -653,6 +660,16 @@ Class == "Omen"
 	SetBorderColor $color_unknown_price
 	SetBackgroundColor $color_omen_mid
 	SetFontSize $font_omen_mid
+	Show
+}
+
+Class == "Coin"
+{
+	SetTextColor $color_black
+	SetBackgroundColor $color_gold
+	SetFontSize $font_currency_high
+	SetAlertSound $alert_uncommon
+	MinimapIcon $icon_gold_high
 	Show
 }
 
@@ -1003,6 +1020,7 @@ Class == "Trial Coins" "Inscribed Ultimatum"
 	# Calamity Fragments (Uber Arbiter of Ash) (legacy after 0.5.0)
 	# "Origin Spark/Cradle/Core" (Arbiter of Divinity)
 	# "Call of the Shadows" (The Bodach)
+	# "Sevira's First Signet" "Sevira's Second Signet" "Sevira's Third Signet" (1.0 new boss)
 	Class == "Pinnacle Keys"
 	{
 		Show

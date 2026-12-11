@@ -6,6 +6,10 @@ Most threads contain a lit of new map tiers, new mods, new item base types and n
 
 *newest at the top*
 
+### (2026.12.11) 1.0 (Full Relase + Conquerors of Wraeclast) - [Item Filter Information](https://pathofexile2.com/news/1420)
+
+- [patch notes](https://pathofexile2.com/community/post/683)
+
 ### (2026.09.04) 0.5.5 (Forbidden Rites) - [Item Filter Information](https://www.pathofexile.com/forum/view-thread/4000871)
 
 - [patch notes](https://www.pathofexile.com/forum/view-thread/4000864)
